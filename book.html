@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Now - Bella Villa Resort</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">Bella Villa</a>
+        
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <ul id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="amenities.html">Experience</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="book.html">Book Now</a></li>
+        </ul>
+    </nav>
+
+    <section id="booking" style="background-color: white;">
+        <div class="reservation-wrapper">
+            <div class="reservation-container">
+                <h2>Reservation</h2>
+                
+                <form id="bookingForm" action="process_booking.php" method="POST">
+                    <div class="reservation-group">
+                        <label for="checkin">Check In</label>
+                        <input type="date" id="checkin" name="checkin" required>
+                    </div>
+                    
+                    <div class="reservation-group">
+                        <label for="checkout">Check Out</label>
+                        <input type="date" id="checkout" name="checkout" required>
+                    </div>
+                    
+                    <div class="reservation-group">
+                        <label for="children">Children</label>
+                        <input type="number" id="children" name="children" placeholder="0" min="0" required>
+                    </div>
+                    
+                    <div class="reservation-group">
+                        <label for="adult">Adult</label>
+                        <input type="number" id="adult" name="adult" placeholder="0" min="1" required>
+                    </div>
+
+                    <div class="reservation-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" required>
+                    </div>
+
+                    <div class="reservation-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Your email" required>
+                    </div>
+                    
+                    <button type="submit" class="reservation-btn">Check Availability</button>
+                </form>
+                
+                <div id="bookingMessage">
+                    <strong>Request Received!</strong><br><br>
+                    We are checking availability for your dates and will be in touch shortly to confirm your staycation.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="social-icons">
+                <a href="https://www.facebook.com/share/17Rrss5XAr/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+            
+            <div class="footer-brand">Bella Villa Resort</div>
+            
+            <p class="footer-copyright">© 2026 Bella Villa Resort. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('status') === 'success') {
+                document.getElementById('bookingMessage').style.display = 'block';
+                document.getElementById('bookingForm').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
